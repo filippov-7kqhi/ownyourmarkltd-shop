@@ -1,0 +1,96 @@
+/* Own Your Mark: small additions to Tailwind */
+
+.hero-bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 0%, rgba(224, 165, 38, 0.16), transparent 60%),
+    linear-gradient(160deg, #1F2A44 0%, #172035 55%, #12161F 100%);
+}
+
+.nav-link {
+  position: relative;
+  border-radius: 0.25rem;
+  color: rgba(247, 245, 240, 0.85);
+  transition: color 0.15s ease;
+}
+.nav-link:hover {
+  color: #F7F5F0;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: #E0A526;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Visible focus for keyboard users */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #E0A526;
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+
+/* Modals */
+.modal {
+  width: min(100% - 2rem, 44rem);
+  max-height: 85vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: #F7F5F0;
+  color: #12161F;
+  box-shadow: 0 25px 60px rgba(18, 22, 31, 0.35);
+  overflow: hidden;
+}
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.modal::backdrop {
+  background: rgba(18, 22, 31, 0.7);
+}
+.modal-body {
+  overflow-y: auto;
+}
+.modal-body h3 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #12161F;
+  padding-top: 0.25rem;
+}
+.modal-body a {
+  color: #1F2A44;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #E0A526;
+  text-underline-offset: 3px;
+}
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
